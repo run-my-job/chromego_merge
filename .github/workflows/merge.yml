@@ -6,10 +6,10 @@ on:
   #     - main  # 替换为你的默认分支
   schedule:
     - cron: '0 0/6 * * *'  # 每 6h 一次
-  workflow_dispatch:  # 触发手动事件
+  workflow_dispatch: null # 触发手动事件
 jobs:
   merge:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout repository
@@ -18,18 +18,18 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v2
         with:
-          python-version: 3.11  
+          python-version: 3.11
 
       - name: Install dependencies
         run: pip install -r requirements.txt
 
       - name: Run merge script
-        run: python meta_merge.py 
+        run: python meta_merge.py
 
       - name: Run shadowrocket merge script
-        run: python merge.py  
+        run: python merge.py
       - name: Run sing-box script
-        run: python sing-box.py  
+        run: python sing-box.py
       - name: Commit Changes
         run: |
           if [[ -n "$(git status --porcelain)" ]]; then
